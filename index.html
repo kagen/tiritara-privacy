@@ -172,6 +172,16 @@
   <li><strong>アプリ内購入：</strong>広告なしで保存・共有でき、ロゴと QR コードも入らない「買い切り版」を Google Play の買い切りで提供します。</li>
 </ul>
 
+<h2 id="globenews">5-4. ニュースの取得と端末内の情報（くるくる地球ニュース）</h2>
+<ul>
+  <li><strong>アカウント：</strong>会員登録やログインはなく、氏名・メールアドレス・電話番号などはお預かりしません。</li>
+  <li><strong>ニュースの取得：</strong>ニュースの版を、当方が Google Cloud（Cloud Storage）に置いた配信用のファイルから取得します。このとき、配信の仕組みには IP アドレス、アクセス日時、取得したファイル名、端末やアプリの種類（ユーザーエージェント）が記録されることがあります。これらは配信・障害対応・不正アクセスの防止のためだけに使い、90日を過ぎたら削除します。利用者を特定する目的では使いません。</li>
+  <li><strong>端末内に保存する情報：</strong>フォローした出来事とその見出し、登録したキーワード、表示言語やワールドツアーの間隔などの設定、読み込んだニュースの版（通信できないときの表示用）、レビューのお願いの条件（起動回数・最初に起動した日・お願いした回数と日時）。いずれも端末内にのみ保存し、当方へ送ることはありません。</li>
+  <li><strong>AI による見出しと要約：</strong>見出しと要約は、複数の報道機関の見出しをもとに当方のサーバーで AI（Anthropic の Claude）が作成します。この処理に利用者の情報は使いません。元の記事は出典リンクからブラウザで開きます。</li>
+  <li><strong>天気：</strong>ニュースの場所の天気は、当方のサーバーが Open-Meteo から取得します。利用者の現在地は取得も送信もしません。</li>
+  <li><strong>広告：</strong>ニュース一覧の途中に Google AdMob のネイティブ広告を表示します（第2項）。フォローやキーワードなど端末内の情報を広告のために送ることはありません。</li>
+</ul>
+
 <h2>6. 第三者サービス</h2>
 <ul>
   <li><strong>Google Play</strong> — アプリの配信と課金処理</li>
@@ -180,6 +190,8 @@
   <li><strong>広告配信事業者</strong> — 広告を表示するアプリのみ</li>
   <li><strong>Open-Meteo</strong> — 天気を表示するアプリ（RosaNauts、和風六曜暦カレンダー）で、
       天気の取得のために現在地が送信されます</li>
+  <li><strong>Google Cloud</strong> — ニュースの配信（くるくる地球ニュース、第5-4項）</li>
+  <li><strong>Anthropic（Claude）</strong> — くるくる地球ニュースの見出し・要約の作成（当方のサーバーで処理し、利用者の情報は渡しません）</li>
   <li><strong>Google Firebase</strong>（Authentication・Cloud Firestore） — オンライン対戦（ロン！俺雀荘）で、匿名のユーザー ID と部屋の情報を保存します（第5項）</li>
 </ul>
 <p>
@@ -326,10 +338,20 @@
     <li><strong>In-app purchases:</strong> A one-time purchase through Google Play lets you save and share without ads and without the logo and QR code.</li>
   </ul>
 
+  <h2 id="globenews-en">5-4. News delivery and on-device data (Twirl the Earth News)</h2>
+  <ul>
+    <li><strong>Account:</strong> There is no sign-up or login, and the app does not ask for your name, email address or phone number.</li>
+    <li><strong>Fetching the news:</strong> News editions are downloaded from delivery files that we host on Google Cloud (Cloud Storage). The delivery system may record your IP address, the date and time, the file names requested and the device and app type (user agent). We use these only to deliver the news, fix problems and prevent abuse, and delete them after 90 days. We do not use them to identify you.</li>
+    <li><strong>On-device storage:</strong> The stories you follow and their headlines, your keywords, settings such as the display language and the world tour interval, downloaded news editions (for offline viewing), and the conditions for the review request (number of launches, the date of the first launch, and how often and when the request was shown). All of it stays on the device and is never sent to us.</li>
+    <li><strong>AI-written headlines and summaries:</strong> Headlines and summaries are written on our servers by AI (Anthropic&rsquo;s Claude) from headlines published by several news outlets. None of your information is used. Source links open the original articles in your browser.</li>
+    <li><strong>Weather:</strong> Weather for each story&rsquo;s location is fetched by our server from Open-Meteo. Your location is never collected or sent.</li>
+    <li><strong>Advertising:</strong> Google AdMob native ads are shown within the news list (section 2). Your follows, keywords and other on-device data are never sent for advertising.</li>
+  </ul>
+
   <h2>6. Third parties</h2>
   <p>
     Google Play, Google Play services (location), Google Maps, advertising providers,
-    Open-Meteo (weather) and Google Firebase (online play in Ron! Ore Janso, section 5) may be used depending on the app. Google's handling of data follows the
+    Open-Meteo (weather), Google Firebase (online play in Ron! Ore Janso, section 5), Google Cloud (news delivery in Twirl the Earth News, section 5-4) and Anthropic Claude (headlines and summaries in Twirl the Earth News, processed on our servers without your information) may be used depending on the app. Google's handling of data follows the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
   </p>
 
