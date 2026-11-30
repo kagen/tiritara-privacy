@@ -37,7 +37,7 @@
 <header id="ja">
   <p class="brand">tiritara.dev</p>
   <h1>iOSアプリ プライバシーポリシー</h1>
-  <p class="updated">制定：2026年8月26日／最終更新日：2026年11月29日</p>
+  <p class="updated">制定：2026年8月26日／最終更新日：2026年12月1日</p>
   <nav aria-label="ポリシーのナビゲーション">
     <a href="#en" lang="en">English</a>
     <a href="#apps-ja">アプリ別の取扱情報</a>
@@ -305,12 +305,20 @@
     <dl>
       <dt>カメラ</dt>
       <dd>カメラの映像は、映った顔の位置（顔のランドマーク）を端末内で検出し、メイクを重ねて画面に表示するためだけに使います。顔の検出にはGoogleのMediaPipe（端末内で動くライブラリ）を使い、映像や顔の情報を当方・Google・その他へ送ることはありません。顔の情報で利用者を識別・認証することはなく、撮影ボタンを押すまで映像を保存しません。カメラの許可は最初に起動したときに尋ね、iOSの「設定」からいつでも変更できます。</dd>
+      <dt id="pierrotface-face-data">顔データ</dt>
+      <dd>
+        <p><strong>扱う情報：</strong>カメラを使っている間、カメラ映像の1コマごとに、GoogleのMediaPipe（端末内で動くライブラリ）で顔のランドマーク（目・眉・鼻・口など、顔の478か所の位置）と表情の数値（眉の上がり具合や口の開き具合など）を求めます。これは顔認証用の特徴データではなく、アプリは人を識別・認証したり、見分けたりしません。</p>
+        <p><strong>使い道：</strong>メイクを顔に合わせてリアルタイムに重ねることと、表情に合わせたエフェクト（怒りマーク・涙など）を出すことだけに使います。画面の表示と、利用者が撮る写真・動画の絵を作るためだけです。</p>
+        <p><strong>保存と保存期間：</strong>顔データは、そのコマを処理する間だけ端末のメモリに置き、次のコマのデータに置き換わった時点で捨てます。動きをなめらかにするための数値や、ふだんの表情と比べるための数値もメモリにだけ置き、アプリを終了すると消えます。顔データを端末のストレージに書き込むことはなく、保存した写真・動画にも含めず（保存するのはメイクを重ねた絵だけです）、バックアップにも入りません。</p>
+        <p><strong>第三者との共有：</strong>顔データを当方・Google（AdMobを含む）・その他の第三者へ送ることはありません。広告・分析・機械学習の学習にも使いません。</p>
+        <p><strong>削除：</strong>顔データは保存しないため、削除する必要のあるデータは残りません。アプリを終了するとメモリからも消えます。動画の撮影中は、保存や共有ができるよう、メイクを重ねた動画をアプリの一時フォルダに書き込みます。この動画はカメラに戻ったとき、遅くとも次の動画を撮るときに削除します。利用者が保存を選んだ写真・動画は写真アプリにあり、写真アプリから削除できます。</p>
+      </dd>
       <dt>マイク</dt>
       <dd>動画を撮影している間だけ、声を動画に録音します。許可しなくても無音の動画を撮れます。</dd>
       <dt>写真・動画の保存と共有</dt>
       <dd>撮った写真・動画は、利用者が「保存」を選んだときだけ写真アプリに追加し（写真への追加の許可を使います。写真ライブラリの読み取りは行いません）、「共有」を選んだときだけiOSの共有シートで渡します。無料版では、写真・動画の右下にアプリのロゴとストアページのQRコードを入れます（画像に描くだけで、読み取りや計測は行いません）。</dd>
       <dt>端末内に保存する情報</dt>
-      <dd>最後に使った顔、レビューのお願いの条件（起動回数・最初に起動した日・お願いした回数と日時・「レビューを書く」を使ったかどうか）。いずれも端末内にのみ保存し、当方へ送ることはありません。</dd>
+      <dd>最後に使ったメイクの種類（利用者の顔の情報ではありません）、レビューのお願いの条件（起動回数・最初に起動した日・お願いした回数と日時・「レビューを書く」を使ったかどうか）。いずれも端末内にのみ保存し、当方へ送ることはありません。</dd>
       <dt>広告</dt>
       <dd>無料版で、写真・動画を1件保存または共有する前に、Google AdMobの動画広告（リワード広告）を1回表示します。それ以外の場面で広告は表示しません。無料版では、すぐに表示できるよう撮影したあとに広告を読み込んでおきます。広告の配信のためGoogleへ通信が発生し、IPアドレス、端末の情報、広告の表示や操作に関する情報が同社で取り扱われます。広告はパーソナライズしない形で要求します。撮った写真・動画・声・顔の情報を広告のために送ることはありません。買い切り版を購入すると広告を読み込みません。</dd>
       <dt>広告に関する同意（UMP）</dt>
@@ -364,7 +372,7 @@
 
 <section id="en" lang="en" aria-labelledby="en-title">
   <h2 id="en-title">Privacy Policy for iOS Apps</h2>
-  <p class="updated">Effective: August 26, 2026 / Last updated: November 29, 2026</p>
+  <p class="updated">Effective: August 26, 2026 / Last updated: December 1, 2026</p>
   <nav aria-label="English policy navigation"><a href="#ja" lang="ja">日本語</a><a href="#apps-en">App-specific practices</a><a href="#contact-en">Contact</a><a href="./">Android policy</a></nav>
   <p>This policy describes how tiritara.dev (also known as tiritara, “we”) handles information in our iOS and iPadOS apps that link to this page as their privacy policy.</p>
   <div class="summary"><strong>One policy for multiple iOS apps.</strong> Features and service providers differ by app. See the app-specific practices below. New apps and changes in data handling will be added before they are made available.</div>
@@ -528,9 +536,16 @@
     <h3>Pierrot Face (ピエロ変顔)</h3>
     <dl>
       <dt>Camera</dt><dd>The camera image is used only to find where your face is (face landmarks) on the device and show the makeup over it on screen. Face detection uses Google’s MediaPipe, a library that runs on the device; the image and face information are sent neither to us, nor to Google, nor to anyone else. Face information is never used to identify or authenticate you, and nothing is saved until you press the shutter. Camera permission is asked at first launch and can be changed at any time in iOS Settings.</dd>
+      <dt id="pierrotface-face-data-en">Face data</dt><dd>
+        <p><strong>What the app processes:</strong> While the camera is in use, Google’s MediaPipe (a library that runs on the device) computes face landmarks (the positions of 478 points on the face, such as the eyes, eyebrows, nose and mouth) and expression values (such as how far the eyebrows are raised or the mouth is open) from each camera frame. This is not a face-recognition template, and the app does not identify, authenticate or tell people apart.</p>
+        <p><strong>Use:</strong> Only to place the makeup on your face in real time and to show expression effects (such as an anger mark or tears), on screen and in the photos and videos you take.</p>
+        <p><strong>Storage and retention:</strong> Face data is kept in the device’s memory only while that frame is being processed, and is discarded as soon as the next frame’s data replaces it. Values used to smooth movement and to compare with your usual expression are also kept only in memory and are erased when the app is closed. Face data is never written to the device’s storage, never included in saved photos or videos (only the finished image with makeup is saved), and never included in backups.</p>
+        <p><strong>Sharing with third parties:</strong> Face data is never sent to us, to Google (including AdMob), or to any other third party, and is never used for advertising, analytics or training machine-learning models.</p>
+        <p><strong>Deletion:</strong> Because face data is not stored, no face data remains to be deleted; closing the app also clears it from memory. While a video is being recorded, the video with makeup is written to the app’s temporary folder so it can be saved or shared; it is deleted when you go back to the camera, or at the latest when the next video is recorded. Photos and videos you chose to save are in the Photos app, where you can delete them.</p>
+      </dd>
       <dt>Microphone</dt><dd>Your voice is recorded into the video only while a video is being recorded. Without the permission, videos are recorded without sound.</dd>
       <dt>Saving and sharing photos and videos</dt><dd>A photo or video is added to the Photos app only when you choose “save” (using add-only Photos permission; the app never reads your photo library), and passed to the iOS share sheet only when you choose “share”. In the free version, the app’s logo and a QR code for the app’s store page are drawn in the lower-right corner of photos and videos (they are only drawn into the image; nothing is scanned or measured).</dd>
-      <dt>On-device storage</dt><dd>The face you used last and the conditions for the review request (number of launches, the date of the first launch, how often and when the request was shown, and whether you used “write a review”). All of it stays on the device and is never sent to us.</dd>
+      <dt>On-device storage</dt><dd>The makeup design you used last (not information about your face) and the conditions for the review request (number of launches, the date of the first launch, how often and when the request was shown, and whether you used “write a review”). All of it stays on the device and is never sent to us.</dd>
       <dt>Advertising</dt><dd>In the free version, a Google AdMob video ad (rewarded ad) is shown once before each photo or video is saved or shared. No ads are shown anywhere else. In the free version, an ad is loaded after you take a photo or video so it is ready in time. Delivering ads involves requests to Google, which processes your IP address, device information, and information about ad displays and interactions. Ads are requested as non-personalised ads. Your photos, videos, voice and face information are never sent for advertising. Once the one-time purchase is made, no ads are loaded.</dd>
       <dt>Advertising consent (UMP)</dt><dd>In the European Economic Area, the United Kingdom and Switzerland, and in applicable US states, the app presents a consent form through Google’s User Messaging Platform before loading any ads. No ads are loaded until consent is resolved. You can change your choices at any time from “Ad privacy settings” in Settings; this item appears only in regions where consent is required.</dd>
       <dt>Tracking and the advertising identifier (IDFA)</dt><dd>The app does not show iOS’s tracking permission prompt and does not access the advertising identifier (IDFA). It does not track you across other companies’ apps or websites, and ads are served without tracking. Ad conversions are measured with Apple’s SKAdNetwork, which does not identify you.</dd>
