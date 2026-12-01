@@ -335,6 +335,31 @@
       <dd>当方のアカウント登録は不要です。利用者を識別する情報は作りません。</dd>
     </dl>
   </article>
+  <article class="app" id="globenews">
+    <h3>くるくる地球ニュース（Twirl the Earth News）</h3>
+    <dl>
+      <dt>アカウント</dt>
+      <dd>会員登録やログインはなく、氏名・メールアドレス・電話番号などはお預かりしません。</dd>
+      <dt>ニュースの取得</dt>
+      <dd>ニュースの版を、当方が Google Cloud（Cloud Storage）に置いた配信用のファイルから取得します。このとき、配信の仕組みには IPアドレス、アクセス日時、取得したファイル名、端末やアプリの種類（ユーザーエージェント）が記録されることがあります。これらは配信・障害対応・不正アクセスの防止のためだけに使い、90日を過ぎたら削除します。利用者を特定する目的では使いません。</dd>
+      <dt>端末内に保存する情報</dt>
+      <dd>フォローした出来事とその見出し、登録したキーワード、表示言語・自分の国・ワールドツアーの間隔などの設定、読み込んだニュースの版（通信できないときの表示用）、レビューのお願いの条件（起動回数・最初に起動した日・お願いした回数と日時・「レビューを書く」を使ったかどうか）。いずれも端末内にのみ保存し、当方へ送ることはありません。「自分の国」の初期値は端末の地域設定から決めますが、この値も端末の外へは送りません。</dd>
+      <dt>AI による見出しと要約</dt>
+      <dd>見出しと要約は、複数の報道機関の見出しをもとに、当方のサーバーで AI（Anthropic の Claude）が作成します。この処理に利用者の情報は使いません。元の記事は出典リンクからブラウザ（Safari など）で開き、そのサイトでの取り扱いは各サイトの方針に従います。</dd>
+      <dt>天気</dt>
+      <dd>ニュースの場所の天気は、当方のサーバーが Open-Meteo から取得します。アプリは利用者の現在地を取得も送信もしません（位置情報の許可は使いません）。</dd>
+      <dt>広告</dt>
+      <dd>ニュース一覧の途中（5本目の後から10本ごと）に Google AdMob のネイティブ広告を表示します。広告の配信のため Google へ通信が発生し、IPアドレス、端末の情報、広告の表示や操作に関する情報が同社で取り扱われます。広告はパーソナライズしない形で要求します。フォローやキーワードなど端末内の情報を広告のために送ることはありません。</dd>
+      <dt>広告に関する同意（UMP）</dt>
+      <dd>欧州経済領域・英国・スイス、および対象となる米国の州では、Google の User Messaging Platform による同意フォームを表示し、同意の状態に従って広告を読み込みます。選んだ内容は「設定」の「広告のプライバシー設定」からいつでも選び直せます。この項目は同意の取得が必要な地域でのみ表示されます。</dd>
+      <dt>追跡（トラッキング）と広告ID（IDFA）</dt>
+      <dd>iOS の「トラッキングの許可」を尋ねず、広告ID（IDFA）を取得しません。他社のアプリや Web サイトをまたいだ追跡は行わず、広告は利用者を追跡しない形で配信されます。広告の成果の計測には、利用者を特定しない Apple の SKAdNetwork が使われます。</dd>
+      <dt>レビュー・共有・ほかのアプリ</dt>
+      <dd>この起動でニュースを5本以上開いてから地球儀に戻ったとき、条件を満たす場合に限り（起動5回以上・最初の起動から3日以上・前回から1日以上・最大3回）、iOS のレビューのお願い（App Store の評価）が表示されることがあります。表示するかどうかは iOS が決め、評価の内容を当方が受け取ることはありません。「設定」の「レビューを書く」「このアプリを共有」「ほかのアプリ」は、押したときだけ App Store の画面または iOS の共有シートを開きます。</dd>
+      <dt>分析・クラッシュ収集</dt>
+      <dd>独自のアクセス解析・クラッシュ収集SDKを組み込んでいません。Appleによる診断情報の取り扱いは第3項をご確認ください。</dd>
+    </dl>
+  </article>
   <p>この一覧はiOS・iPadOS版が対象です。Android版や一覧にないアプリへ、上記の取り扱いをそのまま当てはめるものではありません。</p>
 
   <h2>3. Appleによる配信・購入・診断情報</h2>
@@ -347,6 +372,8 @@
     <li><strong>Apple：</strong>App Store・StoreKit（配信・購入）、Core Location（位置情報機能）、MapKit（地名検索）、WeatherKit（天気予報）、音声認識（Speech。端末内で処理できない場合はAppleのサーバーで処理）、Siri・App Intents（音声での操作）。<a href="https://www.apple.com/jp/legal/privacy/">プライバシーポリシー</a>／<a href="https://weatherkit.apple.com/legal-attribution.html">Apple Weatherのデータ提供元</a>。</li>
     <li><strong>Google：</strong>広告を表示するアプリでのAdMob（広告の配信・計測）と、User Messaging Platform（広告に関する同意の取得）。IPアドレス、端末の情報、広告の表示や操作に関する情報を取り扱い、追跡を許可した場合は広告ID（IDFA）も使用します。<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>／<a href="https://business.safety.google/privacy/">広告におけるデータの取り扱い</a>。オンライン対戦のあるアプリ（ロン！俺雀荘、争上游 RunFast）では、Firebase Authentication（匿名のユーザーID）とCloud Firestore（オンライン対戦の部屋の情報、東京リージョン）も使用します。<a href="https://firebase.google.com/support/privacy?hl=ja">Firebaseのプライバシーとセキュリティ</a>。</li>
     <li><strong>Open-Meteo：</strong>天気予報の代替取得先。座標およびIPアドレス等の通信情報を処理します。同社は、技術的な運用や不正利用防止のためのIPアドレスの取扱いと、座標を含み得るサーバーログを90日後に削除する方針を公表しています。最新の取り扱いは<a href="https://open-meteo.com/en/terms">Open-Meteo Terms &amp; Privacy</a>をご確認ください。</li>
+    <li><strong>Google Cloud：</strong>くるくる地球ニュースのニュースの配信（Cloud Storage）。IPアドレス、アクセス日時、取得したファイル名、ユーザーエージェントなどの通信情報を処理します。</li>
+    <li><strong>Anthropic（Claude）：</strong>くるくる地球ニュースの見出し・要約の作成。当方のサーバーで処理し、利用者の情報は渡しません。</li>
     <li><strong>GitHub Pages：</strong>このポリシーページの公開先です。ページを閲覧するとGitHubへ接続し、IPアドレスなどの通信情報が同社で処理されます。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーに関する声明</a>をご確認ください。</li>
   </ul>
   <p>外部サービスによる保存期間、処理地域、開示・削除等の手続きは各サービスの方針にも従います。当方は、アプリから送る情報を機能に必要な範囲に限定し、委託先を利用する場合は適切な情報保護を求めます。</p>
@@ -555,6 +582,21 @@
       <dt>Accounts</dt><dd>No developer account is required. The app creates nothing that identifies you.</dd>
     </dl>
   </article>
+  <article class="app" id="globenews-en">
+    <h3>Twirl the Earth News (くるくる地球ニュース)</h3>
+    <dl>
+      <dt>Accounts</dt><dd>There is no sign-up or login, and the app does not ask for your name, email address or phone number.</dd>
+      <dt>Fetching the news</dt><dd>News editions are downloaded from delivery files that we host on Google Cloud (Cloud Storage). The delivery system may record your IP address, the date and time, the file names requested and the device and app type (user agent). We use these only to deliver the news, fix problems and prevent abuse, and delete them after 90 days. We do not use them to identify you.</dd>
+      <dt>On-device storage</dt><dd>The stories you follow and their headlines, your keywords, settings such as the display language, your country and the world tour interval, downloaded news editions (for offline viewing), and the conditions for the review request (number of launches, the date of the first launch, how often and when the request was shown, and whether you used &ldquo;Write a review&rdquo;). All of it stays on the device and is never sent to us. The initial value of &ldquo;Your country&rdquo; comes from the device&rsquo;s region setting, and it is not sent off the device either.</dd>
+      <dt>AI-written headlines and summaries</dt><dd>Headlines and summaries are written on our servers by AI (Anthropic&rsquo;s Claude) from headlines published by several news outlets. None of your information is used. Source links open the original articles in your browser (such as Safari), where each site&rsquo;s own policy applies.</dd>
+      <dt>Weather</dt><dd>Weather for each story&rsquo;s location is fetched by our server from Open-Meteo. The app never collects or sends your location (it does not use location permission).</dd>
+      <dt>Advertising</dt><dd>Google AdMob native ads are shown within the news list (after the 5th story and then every 10 stories). Showing ads involves connecting to Google, which processes your IP address, device information, and information about ad displays and interactions. Ads are requested as non-personalized. Your follows, keywords and other on-device data are never sent for advertising.</dd>
+      <dt>Advertising consent (UMP)</dt><dd>In the European Economic Area, the UK, Switzerland and applicable US states, the app shows a consent form from Google&rsquo;s User Messaging Platform and loads ads according to your consent status. You can change your choice at any time under &ldquo;Ad privacy settings&rdquo; in Settings. That item appears only in regions where consent is required.</dd>
+      <dt>Tracking and the advertising identifier (IDFA)</dt><dd>The app does not ask for iOS tracking permission and does not obtain the advertising identifier (IDFA). It does not track you across other companies&rsquo; apps or websites, and ads are delivered without tracking you. Ad performance is measured with Apple&rsquo;s SKAdNetwork, which does not identify you.</dd>
+      <dt>Reviews, sharing and other apps</dt><dd>When you return to the globe after opening at least 5 stories in a session, iOS may show its review request (App Store rating), only if the conditions are met (at least 5 launches, at least 3 days since the first launch, at least 1 day since the last request, and at most 3 times). iOS decides whether it appears, and we never receive your rating. &ldquo;Write a review&rdquo;, &ldquo;Share this app&rdquo; and &ldquo;More apps&rdquo; in Settings open the App Store or the iOS share sheet only when you tap them.</dd>
+      <dt>Analytics and crash reporting</dt><dd>The app includes no separate usage-analytics or crash-reporting SDK. For Apple&rsquo;s handling of diagnostics, see section 3.</dd>
+    </dl>
+  </article>
   <p>This list describes iOS and iPadOS versions. These practices must not be assumed to apply to Android versions or apps not listed here.</p>
 
   <h2>3. Apple distribution, purchases and diagnostics</h2>
@@ -567,6 +609,8 @@
     <li><strong>Apple:</strong> App Store and StoreKit (distribution and purchases), Core Location (location features), MapKit (place search), WeatherKit (forecasts), speech recognition (Speech; processed on Apple’s servers when it cannot be done on the device), and Siri and App Intents (voice control). <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a> / <a href="https://weatherkit.apple.com/legal-attribution.html">Apple Weather data sources</a>.</li>
     <li><strong>Google:</strong> in apps that show ads, AdMob (ad delivery and measurement) and the User Messaging Platform (obtaining advertising consent). It processes your IP address, device information, and information about ad displays and interactions, and uses the advertising identifier (IDFA) where you have allowed tracking. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://business.safety.google/privacy/">how Google uses data in advertising</a>. In apps with online play (Ron! Ore Janso, Run Fast), Firebase Authentication (an anonymous user ID) and Cloud Firestore (online rooms, Tokyo region) are also used. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</li>
     <li><strong>Open-Meteo:</strong> fallback forecasts, processing coordinates and connection information such as IP addresses. Its published policy describes processing IP addresses for technical operations and abuse prevention, and deleting server logs that may contain coordinates after 90 days. See the current <a href="https://open-meteo.com/en/terms">Terms &amp; Privacy</a>.</li>
+    <li><strong>Google Cloud:</strong> news delivery for Twirl the Earth News (Cloud Storage), processing connection information such as IP addresses, access times, requested file names and user agents.</li>
+    <li><strong>Anthropic (Claude):</strong> writing headlines and summaries for Twirl the Earth News. This runs on our servers, and none of your information is passed to it.</li>
     <li><strong>GitHub Pages:</strong> hosting for this policy. Visiting the page connects to GitHub, which processes connection information such as IP addresses. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</li>
   </ul>
   <p>Providers’ policies also govern their retention periods, processing locations and access or deletion procedures. We limit information sent by our apps to what is needed for the relevant feature and require appropriate safeguards when engaging service providers.</p>
