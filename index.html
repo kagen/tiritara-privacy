@@ -45,7 +45,7 @@
 <nav aria-label="Platform policies"><strong>Android</strong> · <a href="ios.html">iOS・iPadOSアプリ向け / iOS apps</a></nav>
 
 <h1>プライバシーポリシー</h1>
-<p class="updated">最終更新日: 2026年12月8日</p>
+<p class="updated">最終更新日: 2026年12月15日</p>
 
 <p>
   開発者 tiritara（以下「当方」）が公開する<span class="appName">アプリ</span>について、
@@ -81,6 +81,11 @@
       <td>liferec</td>
       <td>記録の作成時に取得します。</td>
       <td>記録に現在地を残すため</td>
+    </tr>
+    <tr>
+      <td>みんなの一字</td>
+      <td>プロフィールで「現在地から取得」を押したときに一度だけ取得し、Android の Geocoder で都道府県名に変換します（変換は端末の位置情報サービス〔Google〕が行います）。座標は保存せず、当方へも送りません。</td>
+      <td>プロフィールの都道府県の入力（第5-7項）</td>
     </tr>
   </tbody>
 </table>
@@ -202,6 +207,19 @@
   <li><strong>広告・購入：</strong>広告は表示しません（第2項）。アプリ内課金もありません。</li>
 </ul>
 
+<h2 id="minnanoichiji">5-7. 投稿・いいね・投票（みんなの一字）</h2>
+<ul>
+  <li><strong>アカウント：</strong>会員登録やログインはありません。Google の Firebase Authentication による匿名のユーザー ID を使い、メールアドレスや電話番号はお預かりしません。</li>
+  <li><strong>投稿として送信・公開する情報：</strong>投稿すると、手書きの筆跡、選んだ漢字、理由・コメント（任意）、プロフィールで登録したニックネームと都道府県、投稿日時を Google の Cloud Firestore に保存します。これらはアプリの利用者全員に公開されます。</li>
+  <li><strong>いいね・投票・通報：</strong>いいねと投票の記録（匿名のユーザー ID・対象の作品と漢字・日時）と、漢字ごとの集計を保存します。1日の投票回数を数えるため、端末の識別子（ANDROID_ID。取得できない端末では端末内の乱数）を SHA-256 で変換した値を端末鍵として送ります。元の値は送らず、不正防止以外には使いません。作品を通報した場合は通報の理由と詳細を保存し、当方が確認のうえ必要に応じて作品を非表示または削除します。</li>
+  <li><strong>不正利用の防止：</strong>Firebase App Check（Google Play Integrity）で、正規のアプリからのアクセスかを確認します。</li>
+  <li><strong>手書き文字の認識：</strong>Google の ML Kit（デジタルインク認識）を使い、端末内で認識します。初回に認識用のモデルを Google からダウンロードします。認識のために筆跡を外部へ送ることはありません（投稿した場合を除きます）。</li>
+  <li><strong>位置情報：</strong>プロフィールで「現在地から取得」を押したときだけ使います（第1項）。都道府県は一覧から選ぶこともできます。</li>
+  <li><strong>端末内に保存する情報：</strong>ニックネーム、都道府県、非表示にした作者の一覧、投稿の控え、購入状態の控え。</li>
+  <li><strong>広告・購入：</strong>Google AdMob のバナー・全画面・リワード広告を表示します（第2項）。プレミアム（月額または買い切り）を購入すると広告を表示しません。購入は Google Play で処理します（第3項）。</li>
+  <li><strong>保存期間と削除：</strong>投稿・いいね・投票は、サービスを提供する間保存します。アプリ内に投稿を削除する機能はありません。削除のご依頼は第8項のお問い合わせ先へご連絡ください。</li>
+</ul>
+
 <h2>6. 第三者サービス</h2>
 <ul>
   <li><strong>Google Play</strong> — アプリの配信と課金処理</li>
@@ -213,6 +231,8 @@
   <li><strong>Google Cloud</strong> — ニュースの配信（くるくる地球ニュース、第5-4項）</li>
   <li><strong>Anthropic（Claude）</strong> — くるくる地球ニュースの見出し・要約の作成（当方のサーバーで処理し、利用者の情報は渡しません）</li>
   <li><strong>Google Firebase</strong>（Authentication・Cloud Firestore） — オンライン対戦（ロン！俺雀荘）で、匿名のユーザー ID と部屋の情報を保存します（第5項）</li>
+  <li><strong>Google Firebase</strong>（Authentication・Cloud Firestore・App Check） — みんなの一字で、匿名のユーザー ID と投稿・いいね・投票・通報を保存します（第5-7項）</li>
+  <li><strong>Google ML Kit</strong> — みんなの一字の手書き文字の認識（端末内で処理。認識用モデルのダウンロードのみ通信します）</li>
 </ul>
 <p>
   Google の各サービスにおける取り扱いは
@@ -235,7 +255,7 @@
 
 <div class="lang">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 8 December 2026</p>
+  <p class="updated">Last updated: 15 December 2026</p>
 
   <p>
     This policy covers the apps published by the developer tiritara. What is handled differs
@@ -268,6 +288,11 @@
         <td>liferec</td>
         <td>When a record is created.</td>
         <td>Attaching your location to the record</td>
+      </tr>
+      <tr>
+        <td>Minna no Ichiji</td>
+        <td>Once, when you tap &ldquo;Get from current location&rdquo; in your profile. Android&rsquo;s Geocoder (the device location service, provided by Google) turns it into a prefecture name. The coordinates are neither stored nor sent to us.</td>
+        <td>Filling in the prefecture in your profile (section 5-7)</td>
       </tr>
     </tbody>
   </table>
@@ -388,10 +413,23 @@
     <li><strong>Advertising and purchases:</strong> No ads (section 2) and no in-app purchases.</li>
   </ul>
 
+  <h2 id="minnanoichiji-en">5-7. Posts, likes and votes (Minna no Ichiji)</h2>
+  <ul>
+    <li><strong>Account:</strong> There is no sign-up or login. The app uses an anonymous user ID from Google&rsquo;s Firebase Authentication and does not ask for your email address or phone number.</li>
+    <li><strong>What a post sends and shows:</strong> When you post, the app stores in Google&rsquo;s Cloud Firestore your handwriting strokes, the chosen kanji, your optional reason or comment, the nickname and prefecture you set in your profile, and the time of posting. These are shown to everyone who uses the app.</li>
+    <li><strong>Likes, votes and reports:</strong> The app stores records of likes and votes (anonymous user ID, the work or kanji, and the time) and per-kanji totals. To count votes per day, it sends a device key: a SHA-256 hash of the device identifier (ANDROID_ID, or a random value kept on the device where that is unavailable). The original value is never sent, and the key is used only to prevent abuse. If you report a work, the reason and details are stored, and we review it and hide or delete the work where needed.</li>
+    <li><strong>Abuse prevention:</strong> Firebase App Check (Google Play Integrity) checks that requests come from the genuine app.</li>
+    <li><strong>Handwriting recognition:</strong> Recognition runs on the device with Google&rsquo;s ML Kit (digital ink recognition). The recognition model is downloaded from Google the first time. Strokes are not sent anywhere for recognition (only when you post).</li>
+    <li><strong>Location:</strong> Used only when you tap &ldquo;Get from current location&rdquo; in your profile (section 1). You can also pick the prefecture from a list.</li>
+    <li><strong>On-device storage:</strong> Your nickname, prefecture, the list of authors you have hidden, a record of your posts, and a note of your purchase status.</li>
+    <li><strong>Advertising and purchases:</strong> Google AdMob banner, full-screen and rewarded ads are shown (section 2). Buying Premium (monthly or one-time) removes ads. Purchases are handled by Google Play (section 3).</li>
+    <li><strong>Retention and deletion:</strong> Posts, likes and votes are kept while the service runs. Posts cannot be deleted in the app; to request deletion, contact us (section 7).</li>
+  </ul>
+
   <h2>6. Third parties</h2>
   <p>
     Google Play, Google Play services (location), Google Maps, advertising providers,
-    Open-Meteo (weather), Google Firebase (online play in Ron! Ore Janso, section 5), Google Cloud (news delivery in Twirl the Earth News, section 5-4) and Anthropic Claude (headlines and summaries in Twirl the Earth News, processed on our servers without your information) may be used depending on the app. Google's handling of data follows the
+    Open-Meteo (weather), Google Firebase (online play in Ron! Ore Janso, section 5; posts, likes and votes in Minna no Ichiji, section 5-7), Google ML Kit (on-device handwriting recognition in Minna no Ichiji), Google Cloud (news delivery in Twirl the Earth News, section 5-4) and Anthropic Claude (headlines and summaries in Twirl the Earth News, processed on our servers without your information) may be used depending on the app. Google's handling of data follows the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
   </p>
 

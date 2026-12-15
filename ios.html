@@ -37,7 +37,7 @@
 <header id="ja">
   <p class="brand">tiritara.dev</p>
   <h1>iOSアプリ プライバシーポリシー</h1>
-  <p class="updated">制定：2026年8月26日／最終更新日：2026年12月10日</p>
+  <p class="updated">制定：2026年8月26日／最終更新日：2026年12月15日</p>
   <nav aria-label="ポリシーのナビゲーション">
     <a href="#en" lang="en">English</a>
     <a href="#apps-ja">アプリ別の取扱情報</a>
@@ -398,6 +398,31 @@
       <dd>独自のアクセス解析・クラッシュ収集SDKを組み込んでいません。Appleによる診断情報の取り扱いは第3項をご確認ください。</dd>
     </dl>
   </article>
+  <article class="app" id="minnanoichiji">
+    <h3>みんなの一字（Minna no Ichiji）</h3>
+    <dl>
+      <dt>アカウント</dt>
+      <dd>会員登録やログインはありません。Google の Firebase Authentication による匿名のユーザーIDを使い、メールアドレスや電話番号はお預かりしません。</dd>
+      <dt>投稿として送信・公開する情報</dt>
+      <dd>投稿すると、手書きの筆跡、選んだ漢字、理由・コメント（任意）、プロフィールで登録したニックネームと都道府県、投稿日時を、Google の Cloud Firestore に保存します。これらはアプリの利用者全員に公開されます。都道府県は利用者が一覧から選ぶもので、端末の位置情報は使いません。</dd>
+      <dt>いいね・投票・通報</dt>
+      <dd>いいねと投票の記録（匿名のユーザーID・対象の作品と漢字・日時）と、漢字ごとの集計を保存します。1日の投票回数を数えるため、キーチェーンに保存した乱数のハッシュ値を端末鍵として送ります。端末の識別子や広告IDではありません。作品を通報した場合は、通報の理由と詳細を保存し、当方が確認のうえ必要に応じて作品を非表示または削除します。</dd>
+      <dt>不正利用の防止</dt>
+      <dd>Firebase App Check（Apple の App Attest）で、正規のアプリからのアクセスかを確認します。</dd>
+      <dt>手書き文字の認識</dt>
+      <dd>Apple の Vision を使い、端末内で認識します。認識のために筆跡を外部へ送ることはありません（投稿した場合を除きます）。</dd>
+      <dt>端末内に保存する情報</dt>
+      <dd>ニックネーム、都道府県、非表示にした作者の一覧、1日の投稿回数の控え。端末鍵の元になる乱数はキーチェーンに保存します。</dd>
+      <dt>写真</dt>
+      <dd>書いた一字の共有用画像を写真に保存するときだけ、写真への追加の許可を求めます。写真の読み取りはしません。</dd>
+      <dt>保存期間と削除</dt>
+      <dd>投稿・いいね・投票は、サービスを提供する間保存します。アプリ内に投稿を削除する機能はありません。削除のご依頼は第6項のお問い合わせ先へご連絡ください。</dd>
+      <dt>広告・追跡（トラッキング）</dt>
+      <dd>広告を表示せず、アプリ内購入もありません。iOSの「トラッキングの許可」を尋ねず、広告ID（IDFA）を取得しません。</dd>
+      <dt>分析・クラッシュ収集</dt>
+      <dd>独自のアクセス解析・クラッシュ収集SDKを組み込んでいません。Appleによる診断情報の取り扱いは第3項をご確認ください。</dd>
+    </dl>
+  </article>
   <p>この一覧はiOS・iPadOS版が対象です。Android版や一覧にないアプリへ、上記の取り扱いをそのまま当てはめるものではありません。</p>
 
   <h2>3. Appleによる配信・購入・診断情報</h2>
@@ -408,7 +433,7 @@
   <p>各アプリが使用するサービスは第2項に記載します。現在の対象サービスは以下のとおりです。</p>
   <ul>
     <li><strong>Apple：</strong>App Store・StoreKit（配信・購入）、Core Location（位置情報機能）、MapKit（地名検索）、WeatherKit（天気予報）、音声認識（Speech。端末内で処理できない場合はAppleのサーバーで処理）、Siri・App Intents（音声での操作）。<a href="https://www.apple.com/jp/legal/privacy/">プライバシーポリシー</a>／<a href="https://weatherkit.apple.com/legal-attribution.html">Apple Weatherのデータ提供元</a>。</li>
-    <li><strong>Google：</strong>広告を表示するアプリでのAdMob（広告の配信・計測）と、User Messaging Platform（広告に関する同意の取得）。IPアドレス、端末の情報、広告の表示や操作に関する情報を取り扱い、追跡を許可した場合は広告ID（IDFA）も使用します。<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>／<a href="https://business.safety.google/privacy/">広告におけるデータの取り扱い</a>。オンライン対戦のあるアプリ（ロン！俺雀荘、争上游 RunFast）では、Firebase Authentication（匿名のユーザーID）とCloud Firestore（オンライン対戦の部屋の情報、東京リージョン）も使用します。<a href="https://firebase.google.com/support/privacy?hl=ja">Firebaseのプライバシーとセキュリティ</a>。</li>
+    <li><strong>Google：</strong>広告を表示するアプリでのAdMob（広告の配信・計測）と、User Messaging Platform（広告に関する同意の取得）。IPアドレス、端末の情報、広告の表示や操作に関する情報を取り扱い、追跡を許可した場合は広告ID（IDFA）も使用します。<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>／<a href="https://business.safety.google/privacy/">広告におけるデータの取り扱い</a>。オンライン対戦のあるアプリ（ロン！俺雀荘、争上游 RunFast）では、Firebase Authentication（匿名のユーザーID）とCloud Firestore（オンライン対戦の部屋の情報、東京リージョン）も使用します。みんなの一字では、Firebase Authentication（匿名のユーザーID）、Cloud Firestore（投稿・いいね・投票・通報）、App Check（App Attest）を使用します。<a href="https://firebase.google.com/support/privacy?hl=ja">Firebaseのプライバシーとセキュリティ</a>。</li>
     <li><strong>Open-Meteo：</strong>天気予報の代替取得先。座標およびIPアドレス等の通信情報を処理します。同社は、技術的な運用や不正利用防止のためのIPアドレスの取扱いと、座標を含み得るサーバーログを90日後に削除する方針を公表しています。最新の取り扱いは<a href="https://open-meteo.com/en/terms">Open-Meteo Terms &amp; Privacy</a>をご確認ください。</li>
     <li><strong>Google Cloud：</strong>くるくる地球ニュースのニュースの配信（Cloud Storage）。IPアドレス、アクセス日時、取得したファイル名、ユーザーエージェントなどの通信情報を処理します。</li>
     <li><strong>Anthropic（Claude）：</strong>くるくる地球ニュースの見出し・要約の作成。当方のサーバーで処理し、利用者の情報は渡しません。</li>
@@ -421,7 +446,7 @@
     <li><strong>端末内データ：</strong>日記などは、利用者がアプリ内で削除するかアプリを端末から削除するまで保存します。天気キャッシュは新しい取得結果で更新されます。「Appを取り除く」はデータを残す場合があり、「Appを削除」とは異なります。</li>
     <li><strong>バックアップ：</strong>端末の設定によっては、アプリのデータがiCloudやコンピュータへのOS標準バックアップに含まれる場合があります。アプリの削除だけで既存のバックアップが消えるわけではありません。バックアップの削除はAppleまたは使用するバックアップ機能の設定で行ってください。</li>
     <li><strong>権限：</strong>位置情報やカレンダーへの許可はiOSの設定から取り消せます。許可の取消しだけでは、既に保存した日記や選択地域などは削除されません。アプリを削除しても元のカレンダー予定は削除しません。</li>
-    <li><strong>オンライン対戦の情報：</strong>保存期間と削除の方法はアプリごとに異なります。第2項の各アプリの説明をご確認ください。</li>
+    <li><strong>オンライン対戦・投稿の情報：</strong>保存期間と削除の方法はアプリごとに異なります。第2項の各アプリの説明をご確認ください。</li>
     <li><strong>当方が保持しない情報：</strong>当方は端末内だけにある日記などを遠隔で閲覧・削除できません。</li>
     <li><strong>外部サービスの記録：</strong>Appleの購入記録やOpen-Meteoのログ等は、各サービスの保存・削除方針に従います。当方が直接削除できるものではありません。</li>
   </ul>
@@ -437,7 +462,7 @@
 
 <section id="en" lang="en" aria-labelledby="en-title">
   <h2 id="en-title">Privacy Policy for iOS Apps</h2>
-  <p class="updated">Effective: August 26, 2026 / Last updated: December 10, 2026</p>
+  <p class="updated">Effective: August 26, 2026 / Last updated: December 15, 2026</p>
   <nav aria-label="English policy navigation"><a href="#ja" lang="ja">日本語</a><a href="#apps-en">App-specific practices</a><a href="#contact-en">Contact</a><a href="./">Android policy</a></nav>
   <p>This policy describes how tiritara.dev (also known as tiritara, “we”) handles information in our iOS and iPadOS apps that link to this page as their privacy policy.</p>
   <div class="summary"><strong>One policy for multiple iOS apps.</strong> Features and service providers differ by app. See the app-specific practices below. New apps and changes in data handling will be added before they are made available.</div>
@@ -659,6 +684,21 @@
       <dt>Analytics and crash reporting</dt><dd>The app includes no separate usage-analytics or crash-reporting SDK. For Apple&rsquo;s handling of diagnostics, see section 3.</dd>
     </dl>
   </article>
+  <article class="app" id="minnanoichiji-en">
+    <h3>Minna no Ichiji (みんなの一字)</h3>
+    <dl>
+      <dt>Accounts</dt><dd>There is no sign-up or login. The app uses an anonymous user ID from Google&rsquo;s Firebase Authentication and does not ask for your email address or phone number.</dd>
+      <dt>What a post sends and shows</dt><dd>When you post, the app stores in Google&rsquo;s Cloud Firestore your handwriting strokes, the chosen kanji, your optional reason or comment, the nickname and prefecture you set in your profile, and the time of posting. These are shown to everyone who uses the app. You pick the prefecture from a list; the app does not use the device&rsquo;s location.</dd>
+      <dt>Likes, votes and reports</dt><dd>The app stores records of likes and votes (anonymous user ID, the work or kanji, and the time) and per-kanji totals. To count votes per day, it sends a device key: a hash of a random value kept in the keychain, not a device identifier or advertising identifier. If you report a work, the reason and details are stored, and we review it and hide or delete the work where needed.</dd>
+      <dt>Abuse prevention</dt><dd>Firebase App Check (Apple&rsquo;s App Attest) checks that requests come from the genuine app.</dd>
+      <dt>Handwriting recognition</dt><dd>Recognition runs on the device with Apple&rsquo;s Vision. Strokes are not sent anywhere for recognition (only when you post).</dd>
+      <dt>On-device storage</dt><dd>Your nickname, prefecture, the list of authors you have hidden, and a note of how many times you posted today. The random value behind the device key is kept in the keychain.</dd>
+      <dt>Photos</dt><dd>The app asks for add-only photo access only when you save a share image of your kanji. It never reads your photos.</dd>
+      <dt>Retention and deletion</dt><dd>Posts, likes and votes are kept while the service runs. Posts cannot be deleted in the app; to request deletion, contact us (section 6).</dd>
+      <dt>Advertising and tracking</dt><dd>The app shows no ads and has no in-app purchases. It does not ask for iOS tracking permission and does not obtain the advertising identifier (IDFA).</dd>
+      <dt>Analytics and crash reporting</dt><dd>The app includes no separate usage-analytics or crash-reporting SDK. For Apple&rsquo;s handling of diagnostics, see section 3.</dd>
+    </dl>
+  </article>
   <p>This list describes iOS and iPadOS versions. These practices must not be assumed to apply to Android versions or apps not listed here.</p>
 
   <h2>3. Apple distribution, purchases and diagnostics</h2>
@@ -669,7 +709,7 @@
   <p>Section 2 identifies the services used by each app. Current services are:</p>
   <ul>
     <li><strong>Apple:</strong> App Store and StoreKit (distribution and purchases), Core Location (location features), MapKit (place search), WeatherKit (forecasts), speech recognition (Speech; processed on Apple’s servers when it cannot be done on the device), and Siri and App Intents (voice control). <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a> / <a href="https://weatherkit.apple.com/legal-attribution.html">Apple Weather data sources</a>.</li>
-    <li><strong>Google:</strong> in apps that show ads, AdMob (ad delivery and measurement) and the User Messaging Platform (obtaining advertising consent). It processes your IP address, device information, and information about ad displays and interactions, and uses the advertising identifier (IDFA) where you have allowed tracking. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://business.safety.google/privacy/">how Google uses data in advertising</a>. In apps with online play (Ron! Ore Janso, Run Fast), Firebase Authentication (an anonymous user ID) and Cloud Firestore (online rooms, Tokyo region) are also used. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</li>
+    <li><strong>Google:</strong> in apps that show ads, AdMob (ad delivery and measurement) and the User Messaging Platform (obtaining advertising consent). It processes your IP address, device information, and information about ad displays and interactions, and uses the advertising identifier (IDFA) where you have allowed tracking. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://business.safety.google/privacy/">how Google uses data in advertising</a>. In apps with online play (Ron! Ore Janso, Run Fast), Firebase Authentication (an anonymous user ID) and Cloud Firestore (online rooms, Tokyo region) are also used. Minna no Ichiji uses Firebase Authentication (an anonymous user ID), Cloud Firestore (posts, likes, votes and reports) and App Check (App Attest). See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</li>
     <li><strong>Open-Meteo:</strong> fallback forecasts, processing coordinates and connection information such as IP addresses. Its published policy describes processing IP addresses for technical operations and abuse prevention, and deleting server logs that may contain coordinates after 90 days. See the current <a href="https://open-meteo.com/en/terms">Terms &amp; Privacy</a>.</li>
     <li><strong>Google Cloud:</strong> news delivery for Twirl the Earth News (Cloud Storage), processing connection information such as IP addresses, access times, requested file names and user agents.</li>
     <li><strong>Anthropic (Claude):</strong> writing headlines and summaries for Twirl the Earth News. This runs on our servers, and none of your information is passed to it.</li>
@@ -682,7 +722,7 @@
     <li><strong>On-device data:</strong> diary entries remain until you delete them in the app or delete the app from your device. New forecasts replace the forecast cache. Offloading an app can retain its data and is different from deleting it.</li>
     <li><strong>Backups:</strong> depending on your settings, app data may be included in operating-system backups to iCloud or a computer. Deleting the app does not remove existing backups. Manage or delete backups through Apple or your backup tools.</li>
     <li><strong>Permissions:</strong> revoke location or calendar access in iOS Settings. Revocation does not itself delete saved diary entries or selected regions. Deleting the app does not delete the original calendar events.</li>
-    <li><strong>Online play data:</strong> how long it is kept and how it is deleted differs by app; see each app’s entry in section 2.</li>
+    <li><strong>Online play and posted data:</strong> how long it is kept and how it is deleted differs by app; see each app’s entry in section 2.</li>
     <li><strong>Data we do not hold:</strong> we cannot remotely read or delete diary entries stored only on your device.</li>
     <li><strong>Provider records:</strong> Apple purchase records and Open-Meteo logs follow the providers’ retention and deletion policies. We cannot directly delete those records.</li>
   </ul>
