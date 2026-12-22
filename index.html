@@ -182,6 +182,7 @@
   <li><strong>アカウント：</strong>会員登録やログインはなく、氏名・メールアドレス・電話番号などはお預かりしません。</li>
   <li><strong>ニュースの取得：</strong>ニュースの版を、当方が Google Cloud（Cloud Storage）に置いた配信用のファイルから取得します。このとき、配信の仕組みには IP アドレス、アクセス日時、取得したファイル名、端末やアプリの種類（ユーザーエージェント）が記録されることがあります。これらは配信・障害対応・不正アクセスの防止のためだけに使い、90日を過ぎたら削除します。利用者を特定する目的では使いません。</li>
   <li><strong>端末内に保存する情報：</strong>フォローした出来事とその見出し、登録したキーワードと選んだ好きなカテゴリ、表示言語やワールドツアーの間隔などの設定、読み込んだニュースの版（通信できないときの表示用）、レビューのお願いの条件（起動回数・最初に起動した日・お願いした回数と日時）。いずれも端末内にのみ保存し、当方へ送ることはありません。</li>
+  <li><strong>アプリ内課金：</strong>月額・年額の定期購入「プレミアム」を Google Play で提供します。支払いは Google Play が行い、当方がカード番号などを受け取ることはありません。会員のときは、購入が有効かを確かめるため、購入トークン（購入ごとに Google Play が発行する文字列）を当方のサーバー（Google Cloud）へ送り、サーバーが Google Play に問い合わせます。購入トークンは保存しません。確かめた後は、24時間以内で切れる通行証を端末に渡します。通行証に利用者を特定する情報は入っていません。会員には広告を表示しません。</li>
   <li><strong>AI による見出しと要約：</strong>見出しと要約は、複数の報道機関の見出しをもとに当方のサーバーで AI（Anthropic の Claude）が作成します。この処理に利用者の情報は使いません。元の記事は出典リンクからブラウザで開きます。</li>
   <li><strong>天気：</strong>ニュースの場所の天気は、当方のサーバーが Open-Meteo から取得します。利用者の現在地は取得も送信もしません。</li>
   <li><strong>広告：</strong>ニュース一覧の途中に Google AdMob のネイティブ広告を表示します（第2項）。フォローやキーワードなど端末内の情報を広告のために送ることはありません。</li>
@@ -228,7 +229,7 @@
   <li><strong>広告配信事業者</strong> — 広告を表示するアプリのみ</li>
   <li><strong>Open-Meteo</strong> — 天気を表示するアプリ（RosaNauts、和風六曜暦カレンダー）で、
       天気の取得のために現在地が送信されます</li>
-  <li><strong>Google Cloud</strong> — ニュースの配信（くるくるニュース、第5-4項）</li>
+  <li><strong>Google Cloud</strong> — ニュースの配信とプレミアムの購入の確認（くるくるニュース、第5-4項）</li>
   <li><strong>Anthropic（Claude）</strong> — くるくるニュースの見出し・要約の作成（当方のサーバーで処理し、利用者の情報は渡しません）</li>
   <li><strong>Google Firebase</strong>（Authentication・Cloud Firestore） — オンライン対戦（ロン！俺雀荘）で、匿名のユーザー ID と部屋の情報を保存します（第5項）</li>
   <li><strong>Google Firebase</strong>（Authentication・Cloud Firestore・App Check） — みんなの一字で、匿名のユーザー ID と投稿・いいね・投票・通報を保存します（第5-7項）</li>
@@ -388,6 +389,7 @@
     <li><strong>Account:</strong> There is no sign-up or login, and the app does not ask for your name, email address or phone number.</li>
     <li><strong>Fetching the news:</strong> News editions are downloaded from delivery files that we host on Google Cloud (Cloud Storage). The delivery system may record your IP address, the date and time, the file names requested and the device and app type (user agent). We use these only to deliver the news, fix problems and prevent abuse, and delete them after 90 days. We do not use them to identify you.</li>
     <li><strong>On-device storage:</strong> The stories you follow and their headlines, your keywords and the favorite categories you choose, settings such as the display language and the world tour interval, downloaded news editions (for offline viewing), and the conditions for the review request (number of launches, the date of the first launch, and how often and when the request was shown). All of it stays on the device and is never sent to us.</li>
+    <li><strong>In-app purchases:</strong> &ldquo;Premium&rdquo; is a monthly or yearly subscription offered through Google Play. Google Play handles payment; we never receive card numbers. For members, the app sends the purchase token (a string Google Play issues for each purchase) to our server on Google Cloud, which asks Google Play whether the purchase is valid. The token is not stored. The server returns a pass that expires within 24 hours and contains nothing that identifies you. Members see no ads.</li>
     <li><strong>AI-written headlines and summaries:</strong> Headlines and summaries are written on our servers by AI (Anthropic&rsquo;s Claude) from headlines published by several news outlets. None of your information is used. Source links open the original articles in your browser.</li>
     <li><strong>Weather:</strong> Weather for each story&rsquo;s location is fetched by our server from Open-Meteo. Your location is never collected or sent.</li>
     <li><strong>Advertising:</strong> Google AdMob native ads are shown within the news list (section 2). Your follows, keywords and other on-device data are never sent for advertising.</li>
@@ -429,7 +431,7 @@
   <h2>6. Third parties</h2>
   <p>
     Google Play, Google Play services (location), Google Maps, advertising providers,
-    Open-Meteo (weather), Google Firebase (online play in Ron! Ore Janso, section 5; posts, likes and votes in Minna no Ichiji, section 5-7), Google ML Kit (on-device handwriting recognition in Minna no Ichiji), Google Cloud (news delivery in Twirl the Earth News, section 5-4) and Anthropic Claude (headlines and summaries in Twirl the Earth News, processed on our servers without your information) may be used depending on the app. Google's handling of data follows the
+    Open-Meteo (weather), Google Firebase (online play in Ron! Ore Janso, section 5; posts, likes and votes in Minna no Ichiji, section 5-7), Google ML Kit (on-device handwriting recognition in Minna no Ichiji), Google Cloud (news delivery and Premium purchase confirmation in Twirl the Earth News, section 5-4) and Anthropic Claude (headlines and summaries in Twirl the Earth News, processed on our servers without your information) may be used depending on the app. Google's handling of data follows the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
   </p>
 
